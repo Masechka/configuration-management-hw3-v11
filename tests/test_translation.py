@@ -51,6 +51,21 @@ class TranslationTests(unittest.TestCase):
             {"_": {"X": 1}, "X": 2, "x": {"X": 3}},
         )
 
+    def test_nested_tables_and_expressions(self):
+        depth = 64
+        expression = "?{+ 1 " * depth + "1" + "}" * depth
+        source = "[child => " * depth + expression + "]" * depth
+        value = tomllib.loads(translate(source))
+        for _ in range(depth):
+            value = value["child"]
+        self.assertEqual(value, depth + 1)
+
+    def test_keyword_spelling_in_name_positions(self):
+        self.check_document(
+            "var var := 65 [var => ?{chr var}, print => 2, chr => 3]",
+            {"var": "A", "print": 2, "chr": 3},
+        )
+
     def test_semantic_errors(self):
         cases = (
             "var x := 1 var x := 2 []", "[a => [x => 1, x => 2]]",
