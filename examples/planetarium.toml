@@ -1,0 +1,7 @@
+program = "Планеты"
+
+[session]
+duration = 30
+
+[session.room]
+name = "Орион"

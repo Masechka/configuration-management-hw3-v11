@@ -1,0 +1,6 @@
+site = "Теплица"
+section = "A"
+
+[climate]
+day = 24
+night = 21
