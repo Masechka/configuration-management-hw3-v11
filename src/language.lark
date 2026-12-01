@@ -8,11 +8,13 @@ dictionary: "[" [pair ("," pair)*] "]"
 pair: NAME "=>" value
 expression: "?{" operation "}"
 ?operation: "+" operand operand -> add
-          | "chr" argument -> character
-          | "print" argument -> display
+          | _CHR argument -> character
+          | _PRINT argument -> display
 ?argument: operand | "(" operand ")"
 ?operand: value | NAME -> reference
 
+_CHR: /chr(?![_a-zA-Z0-9])/
+_PRINT: /print(?![_a-zA-Z0-9])/
 _VAR.2: /var(?![_a-zA-Z0-9])/
 NAME: /[_a-zA-Z]+/
 NUMBER: /[1-9][0-9]*/

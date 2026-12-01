@@ -23,7 +23,7 @@ class SyntaxTests(unittest.TestCase):
             "[a => 1 b => 2]", "[a => 1,]", "[] []", "[x => x]",
             "var x = 1 []", '[a => "unfinished]', "[a => [b => 1]",
             "[x => ?{+ 1}]", "[x => ?{+ 1 2 3}]", "[x => ?{foo 1}]",
-            "[x => ?{chr}]", "[x => ?{print 1 2}]", "[] trailing",
+            "[x => ?{printfoo}]", "[x => ?{chrA}]", "[x => ?{chr}]", "[x => ?{print 1 2}]", "[] trailing",
         )
         for source in cases:
             with self.subTest(source=source), self.assertRaises(ConfigError):
