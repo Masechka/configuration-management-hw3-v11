@@ -1,0 +1,21 @@
+start: declaration* (dictionary | expression)
+declaration: _VAR NAME ":=" value
+?value: NUMBER -> number
+      | STRING -> string
+      | dictionary
+      | expression
+dictionary: "[" [pair ("," pair)*] "]"
+pair: NAME "=>" value
+expression: "?{" operation "}"
+?operation: "+" operand operand -> add
+          | "chr" argument -> character
+          | "print" argument -> display
+?argument: operand | "(" operand ")"
+?operand: value | NAME -> reference
+
+_VAR.2: /var(?![_a-zA-Z0-9])/
+NAME: /[_a-zA-Z]+/
+NUMBER: /[1-9][0-9]*/
+%import common.ESCAPED_STRING -> STRING
+%import common.WS
+%ignore WS
